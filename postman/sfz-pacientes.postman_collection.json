@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "SFZ Pacientes API",
+    "description": "Requisições CRUD para a API de cadastro e gestão de pacientes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "pacienteId",
+      "value": ""
+    },
+    {
+      "key": "cpf",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Cadastrar paciente",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('cpf', Date.now().toString().slice(-11));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Paciente cadastrado', function () {",
+              "    pm.response.to.have.status(201);",
+              "    const paciente = pm.response.json();",
+              "    pm.expect(paciente.id).to.exist;",
+              "    pm.collectionVariables.set('pacienteId', paciente.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Maria da Silva\",\n  \"cpf\": \"{{cpf}}\",\n  \"dataNascimento\": \"1990-05-20\",\n  \"email\": \"maria@example.com\",\n  \"telefone\": \"11999999999\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/pacientes"
+      }
+    },
+    {
+      "name": "Listar pacientes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Lista de pacientes retornada', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json()).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/pacientes"
+      }
+    },
+    {
+      "name": "Consultar paciente por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Paciente encontrado', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('pacienteId')));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/pacientes/{{pacienteId}}"
+      }
+    },
+    {
+      "name": "Atualizar paciente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Paciente atualizado', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('pacienteId')));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Maria da Silva Atualizada\",\n  \"cpf\": \"{{cpf}}\",\n  \"dataNascimento\": \"1990-05-20\",\n  \"email\": \"maria.atualizada@example.com\",\n  \"telefone\": \"11988887777\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/pacientes/{{pacienteId}}"
+      }
+    },
+    {
+      "name": "Excluir paciente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Paciente excluído', function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/pacientes/{{pacienteId}}"
+      }
+    }
+  ]
+}
