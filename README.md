@@ -2,6 +2,17 @@
 
 API REST para cadastro e gestão de pacientes, desenvolvida com Spring Boot.
 
+## Organização MVC
+
+O código-fonte está separado por responsabilidades:
+
+- `controller` — endpoints REST
+- `service` — regras de negócio
+- `repository` — acesso a dados com Spring Data JPA
+- `model` — entidades persistidas
+- `dto` — objetos de entrada da API e validações
+- `exception` — exceções de negócio e seus status HTTP
+
 ## Requisitos
 
 - Java 21

@@ -1,5 +1,10 @@
-package br.com.fiap.sfzpacientes.paciente;
+package br.com.fiap.sfzpacientes.service;
 
+import br.com.fiap.sfzpacientes.dto.PacienteRequest;
+import br.com.fiap.sfzpacientes.exception.CpfJaCadastradoException;
+import br.com.fiap.sfzpacientes.exception.PacienteNaoEncontradoException;
+import br.com.fiap.sfzpacientes.model.Paciente;
+import br.com.fiap.sfzpacientes.repository.PacienteRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

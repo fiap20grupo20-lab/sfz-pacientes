@@ -1,4 +1,4 @@
-package br.com.fiap.sfzpacientes.paciente;
+package br.com.fiap.sfzpacientes.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

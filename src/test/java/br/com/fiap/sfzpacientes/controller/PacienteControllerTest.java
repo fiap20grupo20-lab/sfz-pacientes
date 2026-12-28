@@ -1,5 +1,9 @@
-package br.com.fiap.sfzpacientes.paciente;
+package br.com.fiap.sfzpacientes.controller;
 
+import br.com.fiap.sfzpacientes.dto.PacienteRequest;
+import br.com.fiap.sfzpacientes.exception.CpfJaCadastradoException;
+import br.com.fiap.sfzpacientes.model.Paciente;
+import br.com.fiap.sfzpacientes.service.PacienteService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

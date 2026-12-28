@@ -1,4 +1,4 @@
-package br.com.fiap.sfzpacientes.paciente;
+package br.com.fiap.sfzpacientes.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

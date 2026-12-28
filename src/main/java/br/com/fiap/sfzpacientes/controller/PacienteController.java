@@ -1,5 +1,8 @@
-package br.com.fiap.sfzpacientes.paciente;
+package br.com.fiap.sfzpacientes.controller;
 
+import br.com.fiap.sfzpacientes.dto.PacienteRequest;
+import br.com.fiap.sfzpacientes.model.Paciente;
+import br.com.fiap.sfzpacientes.service.PacienteService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
